@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
+/* =========================================
+   PIXORA — DESIGN SYSTEM
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f7f9fc;
+  --foreground: #17243a;
+
+  --surface: #ffffff;
+  --surface-secondary: #f0f5fc;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eaf1ff;
+
+  --secondary: #153b70;
+  --accent: #38bdf8;
+
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --font-body: Arial, Helvetica, sans-serif;
 }
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0c1424;
+  --foreground: #e5edf8;
+
+  --surface: #142036;
+  --surface-secondary: #1b2a43;
+
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-light: #1e3559;
+
+  --secondary: #93c5fd;
+  --accent: #38bdf8;
+
+  --muted: #94a3b8;
+  --border: #293a54;
+
+  --success: #4ade80;
+  --danger: #f87171;
+}
+
+/* =========================================
+   TAILWIND THEME TOKENS
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET & BASE STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-geist-sans), var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* =========================================
+   REUSABLE LAYOUT
+========================================= */
+
+.container-shell {
+  width: min(100% - 40px, 1440px);
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding-block: 48px;
+}
+
+@media (max-width: 640px) {
+  .container-shell {
+    width: min(100% - 28px, 1440px);
+  }
+
+  .section-spacing {
+    padding-block: 32px;
+  }
 }
