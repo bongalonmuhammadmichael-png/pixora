@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
@@ -10,24 +10,34 @@ import CategorySection from "@/components/home/CategorySection";
 import BenefitsSection from "@/components/home/BenefitsSection";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 
+import { useCartStore } from "@/store/cart-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 
 export default function Home() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Products");
-  const [cartCount, setCartCount] = useState(0);
-  const [wishlist, setWishlist] = useState<number[]>([]);
 
-  const toggleWishlist = (id: number) => {
-    setWishlist((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id]
-    );
-  };
+  // Cart Store
+  const cartItems = useCartStore((state) => state.items);
+  const addToCart = useCartStore((state) => state.addToCart);
 
-  const handleAddToCart = () => {
-  setCartCount((count) => count + 1);
-  };
+  // Wishlist Store
+  const wishlist = useWishlistStore((state) => state.items);
+  const toggleWishlist = useWishlistStore(
+    (state) => state.toggleWishlist
+  );
+
+  // Calculate total cart quantity
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  // Wait until the component mounts before displaying persisted data
+  useEffect(() => {
+    useCartStore.persist.rehydrate();
+    useWishlistStore.persist.rehydrate();
+  }, []);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -61,7 +71,7 @@ export default function Home() {
         setActiveCategory={setActiveCategory}
         wishlist={wishlist}
         onToggleWishlist={toggleWishlist}
-        onAddToCart={handleAddToCart}
+        onAddToCart={addToCart}
       />
 
       {/* Promotional banner */}
