@@ -285,18 +285,19 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                disabled
-                className="mt-7 flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white opacity-60"
+              
+              <Link
+                href="/checkout"
+                className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white transition hover:bg-primary-hover"
               >
                 Proceed to Checkout
                 <ArrowRight size={17} />
-              </button>
+              </Link>
 
               <p className="mt-2 text-center text-xs text-muted">
-                Checkout will be available in a future stage.
+                Securely review your order and complete your purchase.
               </p>
+
 
               <div className="mt-6 space-y-4 border-t border-border pt-5">
                 <div className="flex items-center gap-3">
