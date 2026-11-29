@@ -7,6 +7,7 @@ import {
   Heart,
   Menu,
   Search,
+  ShoppingBag,
   ShoppingCart,
   UserRound,
   X,
@@ -50,11 +51,22 @@ export default function Header({
       <div className="container-shell">
         {/* Main header */}
         <div className="flex min-h-[82px] items-center justify-between gap-4">
-
+          
           {/* Brand */}
-          <Link href="/">
-            ...
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-2"
+            aria-label="PIXORA homepage"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+              <ShoppingBag size={22} />
+            </div>
+
+            <span className="text-xl font-extrabold tracking-tight text-secondary">
+              PIXORA<span className="text-primary">.</span>
+            </span>
           </Link>
+
 
           {/* Desktop search */}
           <div className="mx-auto hidden w-full max-w-xl md:block">

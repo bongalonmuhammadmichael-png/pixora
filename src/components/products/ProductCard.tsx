@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   Heart,
   ShoppingCart,
@@ -29,17 +30,24 @@ export default function ProductCard({
 
       {/* Product image */}
       <div className="relative aspect-square overflow-hidden bg-surface-secondary">
-        <div
-          role="img"
-          aria-label={product.name}
-          className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
-          style={{
-            backgroundImage: `url("${product.image}")`,
-          }}
-        />
+
+        <Link
+          href={`/products/${product.id}`}
+          aria-label={`View ${product.name} details`}
+          className="absolute inset-0 z-0"
+        >
+          <div
+            role="img"
+            aria-label={product.name}
+            className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
+            style={{
+              backgroundImage: `url("${product.image}")`,
+            }}
+          />
+        </Link>
 
         {/* Product badge */}
-        <span className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1.5 text-[9px] font-extrabold tracking-wide text-primary shadow-sm">
+        <span className="absolute left-3 top-3 z-10 rounded-md bg-white px-2.5 py-1.5 text-[9px] font-extrabold tracking-wide text-primary shadow-sm">
           {product.badge}
         </span>
 
@@ -53,7 +61,7 @@ export default function ProductCard({
               : "Add to wishlist"
           }
           aria-pressed={isWishlisted}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm transition hover:scale-110 hover:text-red-500"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm transition hover:scale-110 hover:text-red-500"
         >
           <Heart
             size={17}
@@ -66,13 +74,18 @@ export default function ProductCard({
       {/* Product information */}
       <div className="p-3 sm:p-4">
 
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted">
-          {product.category}
-        </p>
+        <Link
+          href={`/products/${product.id}`}
+          className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted">
+            {product.category}
+          </p>
 
-        <h3 className="min-h-10 text-sm font-semibold leading-5 text-foreground">
-          {product.name}
-        </h3>
+          <h3 className="min-h-10 text-sm font-semibold leading-5 text-foreground transition group-hover:text-primary">
+            {product.name}
+          </h3>
+        </Link>
 
         {/* Rating */}
         <div className="mt-2 flex items-center gap-1.5">

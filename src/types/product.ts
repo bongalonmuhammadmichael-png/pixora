@@ -15,4 +15,13 @@ export interface Product {
   reviews: number;
   badge: string;
   image: string;
+
+  // Product details
+  description?: string;
+  highlights?: string[];
+  specifications?: {
+    label: string;
+    value: string;
+  }[];
+  gallery?: string[];
 }
