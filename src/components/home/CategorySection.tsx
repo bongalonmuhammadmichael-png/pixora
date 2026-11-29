@@ -43,7 +43,7 @@ export default function CategorySection({
           </h2>
 
           <p className="mt-2 text-sm text-muted">
-            Find exactly what you're looking for.
+            Find exactly what you&apos;re looking for.
           </p>
         </div>
 

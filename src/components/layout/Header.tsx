@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   ChevronDown,
@@ -51,21 +52,9 @@ export default function Header({
         <div className="flex min-h-[82px] items-center justify-between gap-4">
 
           {/* Brand */}
-          <a href="/" className="flex shrink-0 items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
-              <ShoppingCart size={23} strokeWidth={2.2} />
-            </div>
-
-            <div>
-              <span className="text-2xl font-extrabold tracking-tight text-secondary">
-                PIXORA<span className="text-primary">.</span>
-              </span>
-
-              <p className="hidden text-[9px] font-semibold uppercase tracking-[2px] text-muted sm:block">
-                Discover more
-              </p>
-            </div>
-          </a>
+          <Link href="/">
+            ...
+          </Link>
 
           {/* Desktop search */}
           <div className="mx-auto hidden w-full max-w-xl md:block">
@@ -200,7 +189,7 @@ export default function Header({
             href="#deals"
             className="flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
           >
-            Today's Deals
+            Today&apos;s Deals
             <ChevronDown size={15} />
           </a>
         </div>
