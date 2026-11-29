@@ -132,7 +132,10 @@ img {
    ACCESSIBILITY
 ========================================= */
 
-:focus-visible {
+/* Keep visible focus indicators for interactive elements,
+   but let form controls use their own focus styling. */
+
+:focus-visible:not(input):not(textarea):not(select) {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
