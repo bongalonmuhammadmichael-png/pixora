@@ -79,9 +79,9 @@ export default function Header({
             </div>
           </div>
 
+          
           {/* Header actions */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-5">
-
             <a
               href="#account"
               className="hidden items-center gap-2 text-sm text-muted transition hover:text-primary lg:flex"
@@ -90,6 +90,7 @@ export default function Header({
               <span>Account</span>
             </a>
 
+            {/* Wishlist */}
             <a
               href="#products"
               className="relative flex items-center gap-1.5 text-sm text-muted transition hover:text-primary"
@@ -99,24 +100,27 @@ export default function Header({
               <span className="hidden lg:inline">Wishlist</span>
 
               {wishlistCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white">
                   {wishlistCount}
                 </span>
               )}
             </a>
 
-            <a
-              href="#products"
+            {/* Shopping Cart */}
+            <Link
+              href="/cart"
               className="relative flex items-center gap-1.5 text-sm text-muted transition hover:text-primary"
               aria-label={`Shopping cart, ${cartCount} items`}
             >
               <ShoppingCart size={23} />
               <span className="hidden lg:inline">Cart</span>
 
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white">
-                {cartCount}
-              </span>
-            </a>
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
 
             {/* Mobile menu button */}
             <button
@@ -129,6 +133,7 @@ export default function Header({
             </button>
           </div>
         </div>
+
 
         {/* Mobile search */}
         <div className="pb-4 md:hidden">
