@@ -91,8 +91,8 @@ export default function Header({
             </a>
 
             {/* Wishlist */}
-            <a
-              href="#products"
+            <Link
+              href="/wishlist"
               className="relative flex items-center gap-1.5 text-sm text-muted transition hover:text-primary"
               aria-label={`Wishlist, ${wishlistCount} items`}
             >
@@ -104,7 +104,7 @@ export default function Header({
                   {wishlistCount}
                 </span>
               )}
-            </a>
+            </Link>
 
             {/* Shopping Cart */}
             <Link
